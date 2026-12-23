@@ -18,7 +18,7 @@
 
 <p align="right"><a href="https://github.com/abdulaziz-1akraa/rattle"><b>View Rattle tools on GitHub →</b></a></p>
 
-<a href="https://github.com/abdulaziz-1akraa/Code-Night-private-union"><img src="assets/c-kis.svg" alt="Kış Kalkanı — winter-road decision support for Bitlis" width="100%"></a>
+<a href="https://github.com/abdulaziz-1akraa/Code-Night-private-union"><img src="assets/c2-kis.svg" alt="Kış Kalkanı — winter-road decision support for any region" width="100%"></a>
 
 <p align="right"><a href="https://github.com/abdulaziz-1akraa/Code-Night-private-union"><b>View Kış Kalkanı on GitHub →</b></a></p>
 

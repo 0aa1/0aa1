@@ -141,7 +141,7 @@ ks.append('<g class="m" font-size="11" fill="#8fa8bf"><text x="16" y="226">hour<
 ks.append(f'<text x="54" y="226" class="m" font-size="12" fill="{E}">05:00<animate attributeName="opacity" values="1;1" dur="1s"/></text>')
 ks.append(f'<rect x="100" y="218" width="180" height="6" rx="3" fill="{E}" fill-opacity=".15"/><circle cx="100" cy="221" r="6" fill="{E}"><animate attributeName="cx" values="100;280" dur="9s" repeatCount="indefinite"/></circle>')
 ks.append('<g class="m" font-size="10"><text x="300" y="214" fill="#50dc8c">● open</text><text x="300" y="228" fill="#ffbe46">● risky</text><text x="350" y="228" fill="#ff6e5a">● closed</text></g>')
-kis_art=panel(E,"BITLIS · WINTER ROADS","Dijkstra · 4x4")+"".join(ks)
+kis_art=panel(E,"ANY REGION · WINTER ROADS","OSM · Dijkstra")+"".join(ks)
 
 _rs=__import__("random").Random(7); _sn=[]
 for _i in range(46):
@@ -151,7 +151,7 @@ kis_art="".join(_sn)+kis_art
 
 cards={
  "c2-kora.svg":card("01","LOCAL AI ASSISTANT · RUST","KORA","A personal AI assistant that never needs the cloud.",("Runs Qwen3-4B locally, speaks Turkish, Arabic and English, and can take over","the mouse to finish a task. Every action passes a fail-closed Rust policy."),"Keep Offline, Reason Anywhere.",["Rust","egui","llama.cpp","Live Control","35 tests"],A,kora_art),
- "c-kis.svg":card("03","HACKATHON · CODENIGHT v2.0 · TEAM PRIVATE UNION","Kış Kalkanı","Winter-road decision support for snowbound villages in Bitlis.",("Scores 30 roads hour by hour from snow, wind, ice and altitude, routes ambulances","to the nearest hospital with Dijkstra, and answers questions through an AI agent."),"No village left without a road to a hospital.",["Python","FastAPI","SQLite","MapLibre","Docker"],E,kis_art),
+ "c2-kis.svg":card("03","HACKATHON · CODENIGHT v2.0 · TEAM PRIVATE UNION","Kış Kalkanı","Winter-road decision support for snowbound villages, any region.",("Builds any district from OpenStreetMap and Open-Meteo, scores roads hour by hour,","routes ambulances to the nearest hospital and answers questions through an AI agent."),"No village left without a road to a hospital.",["Python","FastAPI","SQLite","MapLibre","Docker"],E,kis_art),
  "c-rattle.svg":card("02","FORMAL VERIFICATION · OPEN SOURCE","Rattle / AnTT tools","Verified crypto modules and dev tools for Anthropic's Rattle.",("Dependent-typed BitVec, stream and Feistel ciphers, a contract-audit CLI (antt-kit)","and a VS Code extension with live LSP. 88 modules verify with zero errors."),"Proofs, not promises.",["Rattle","AnTT","CLI","VS Code","LSP"],B,rattle_art),
  "c-customer.svg":card("04","BACKEND · MACHINE LEARNING","Customer Prediction","Purchase-probability API with category recommendations.",("Node.js / Express REST API, PostgreSQL, JWT roles, CSV import of 500k rows,","and a scikit-learn pipeline that scores each customer per product category."),"Data in, decisions out.",["Node.js","Express","PostgreSQL","Python","scikit-learn"],C,cust_art)
 }
