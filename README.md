@@ -10,19 +10,21 @@
 
 ### Featured
 
-<a href="https://github.com/abdulaziz-1akraa/kora-rs"><img src="assets/card-kora.svg" alt="KORA — local AI assistant in Rust" width="100%"></a>
+<a href="https://github.com/abdulaziz-1akraa/kora-rs"><img src="assets/c-kora.svg" alt="KORA — local AI assistant in Rust" width="100%"></a>
 
-<p align="right"><a href="https://github.com/abdulaziz-1akraa/kora-rs"><b>Explore KORA →</b></a></p>
+<p align="right"><a href="https://github.com/abdulaziz-1akraa/kora-rs"><b>View KORA on GitHub →</b></a></p>
 
-<img src="assets/card-kis.svg" alt="Kış Kalkanı — winter-road decision support for Bitlis" width="100%">
+<a href="https://github.com/abdulaziz-1akraa/rattle"><img src="assets/c-rattle.svg" alt="Rattle / AnTT verified crypto modules and tools" width="100%"></a>
 
-<a href="https://github.com/abdulaziz-1akraa/rattle"><img src="assets/card-rattle.svg" alt="Rattle / AnTT verified crypto modules and tools" width="100%"></a>
+<p align="right"><a href="https://github.com/abdulaziz-1akraa/rattle"><b>View Rattle tools on GitHub →</b></a></p>
 
-<p align="right"><a href="https://github.com/abdulaziz-1akraa/rattle"><b>Explore the tools →</b></a></p>
+<a href="https://github.com/abdulaziz-1akraa/Code-Night-private-union"><img src="assets/c-kis.svg" alt="Kış Kalkanı — winter-road decision support for Bitlis" width="100%"></a>
 
-<a href="https://github.com/abdulaziz-1akraa/customer-prediction"><img src="assets/card-customer.svg" alt="Customer purchase prediction backend" width="100%"></a>
+<p align="right"><a href="https://github.com/abdulaziz-1akraa/Code-Night-private-union"><b>View Kış Kalkanı on GitHub →</b></a></p>
 
-<p align="right"><a href="https://github.com/abdulaziz-1akraa/customer-prediction"><b>Explore the API →</b></a></p>
+<a href="https://github.com/abdulaziz-1akraa/customer-prediction"><img src="assets/c-customer.svg" alt="Customer purchase prediction backend" width="100%"></a>
+
+<p align="right"><a href="https://github.com/abdulaziz-1akraa/customer-prediction"><b>View Customer Prediction on GitHub →</b></a></p>
 
 ### Other work
 
