@@ -31,6 +31,11 @@ def pills(x,y,items,accent):
         cx+=wd+8
     return "\n".join(out)
 
+
+def mix(c,k,base_="#05070d"):
+    a=[int(c[i:i+2],16) for i in (1,3,5)]; b=[int(base_[i:i+2],16) for i in (1,3,5)]
+    return "#"+"".join(f"{round(b[j]+(a[j]-b[j])*k):02x}" for j in range(3))
+
 def card(no, kind, title, sub, desc, motto, tech, accent, art, w=1200, h=300):
     inner=f'''
 <text x="40" y="52" class="m" font-size="13" letter-spacing="2" fill="{accent}">{esc(no)} · {esc(kind)}</text>
@@ -42,10 +47,10 @@ def card(no, kind, title, sub, desc, motto, tech, accent, art, w=1200, h=300):
 <text x="40" y="228" class="f" font-size="15" font-style="italic" fill="{accent}" fill-opacity=".9">“{esc(motto)}”</text>
 {pills(40,248,tech,accent)}
 <g transform="translate(760,30)">{art}</g>'''
-    return base(w,h,accent,inner)
+    return base(w,h,accent,inner,bg1=mix(accent,.03),bg2=mix(accent,.13))
 
 def panel(accent,label,right=""):
-    return f'<rect width="400" height="240" rx="12" fill="#081220" stroke="{accent}" stroke-opacity=".4"/><text x="16" y="24" class="m" font-size="11" letter-spacing="1.5" fill="{accent}" fill-opacity=".8">{esc(label)}</text><text x="384" y="24" text-anchor="end" class="m" font-size="11" fill="#6f879e">{esc(right)}</text>'
+    return f'<rect width="400" height="240" rx="12" fill="{mix(accent,.07)}" stroke="{accent}" stroke-opacity=".4"/><text x="16" y="24" class="m" font-size="11" letter-spacing="1.5" fill="{accent}" fill-opacity=".8">{esc(label)}</text><text x="384" y="24" text-anchor="end" class="m" font-size="11" fill="#6f879e">{esc(right)}</text>'
 
 def stamp(cx,cy,accent,l1,l2):
     return f'''<g transform="translate({cx},{cy})"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>
@@ -115,7 +120,7 @@ ndm_art=panel(D,"KHABIIR · UZMANAGEL","LTR ⇄ RTL")+f'''
 
 
 # ---------- Kış Kalkanı art: road network, colors change with the hour, ambulance on route
-E="#7fd3ff"
+E="#d2ecff"
 nodesK={"H":(330,70),"B":(60,190),"T":(150,120),"G":(250,180),"K":(90,80),"Y":(230,60)}
 edges=[("B","T","0;0;1;2;1;0"),("T","Y","0;1;2;2;1;0"),("Y","H","0;0;0;1;0;0"),("T","G","0;0;0;0;0;0"),("G","H","0;0;1;0;0;0"),("K","T","1;2;2;2;1;1"),("K","Y","2;2;2;1;1;0")]
 cols=["#50dc8c","#ffbe46","#ff6e5a"]
@@ -136,11 +141,17 @@ ks.append(f'<rect x="100" y="218" width="180" height="6" rx="3" fill="{E}" fill-
 ks.append('<g class="m" font-size="10"><text x="300" y="214" fill="#50dc8c">● open</text><text x="300" y="228" fill="#ffbe46">● risky</text><text x="350" y="228" fill="#ff6e5a">● closed</text></g>')
 kis_art=panel(E,"BITLIS · WINTER ROADS","Dijkstra · 4x4")+"".join(ks)
 
+_rs=__import__("random").Random(7); _sn=[]
+for _i in range(46):
+    _x=_rs.uniform(-760,440); _d=_rs.uniform(6,14); _r=_rs.uniform(1,2.4); _b=_rs.uniform(0,_d)
+    _sn.append(f'<circle cx="{_x:.0f}" cy="-40" r="{_r:.1f}" fill="#ffffff" fill-opacity="{_rs.uniform(.25,.7):.2f}"><animate attributeName="cy" values="-40;290" dur="{_d:.1f}s" begin="-{_b:.1f}s" repeatCount="indefinite"/><animate attributeName="cx" values="{_x:.0f};{_x+_rs.uniform(-30,30):.0f}" dur="{_d:.1f}s" begin="-{_b:.1f}s" repeatCount="indefinite"/></circle>')
+kis_art="".join(_sn)+kis_art
+
 cards={
- "kora.svg":card("01","LOCAL AI ASSISTANT · RUST","KORA","A personal AI assistant that never needs the cloud.",("Runs Qwen3-4B locally, speaks Turkish, Arabic and English, and can take over","the mouse to finish a task. Every action passes a fail-closed Rust policy."),"Keep Offline, Reason Anywhere.",["Rust","egui","llama.cpp","Live Control","35 tests"],A,kora_art),
- "kis.svg":card("02","HACKATHON · CODENIGHT v2.0 · TEAM PRIVATE UNION","Kış Kalkanı","Winter-road decision support for snowbound villages in Bitlis.",("Scores 30 roads hour by hour from snow, wind, ice and altitude, routes ambulances","to the nearest hospital with Dijkstra, and answers questions through an AI agent."),"No village left without a road to a hospital.",["Python","FastAPI","SQLite","MapLibre","Docker"],E,kis_art),
- "rattle.svg":card("03","FORMAL VERIFICATION · OPEN SOURCE","Rattle / AnTT tools","Verified crypto modules and dev tools for Anthropic's Rattle.",("Dependent-typed BitVec, stream and Feistel ciphers, a contract-audit CLI (antt-kit)","and a VS Code extension with live LSP. 88 modules verify with zero errors."),"Proofs, not promises.",["Rattle","AnTT","CLI","VS Code","LSP"],B,rattle_art),
- "customer.svg":card("04","BACKEND · MACHINE LEARNING","Customer Prediction","Purchase-probability API with category recommendations.",("Node.js / Express REST API, PostgreSQL, JWT roles, CSV import of 500k rows,","and a scikit-learn pipeline that scores each customer per product category."),"Data in, decisions out.",["Node.js","Express","PostgreSQL","Python","scikit-learn"],C,cust_art)
+ "card-kora.svg":card("01","LOCAL AI ASSISTANT · RUST","KORA","A personal AI assistant that never needs the cloud.",("Runs Qwen3-4B locally, speaks Turkish, Arabic and English, and can take over","the mouse to finish a task. Every action passes a fail-closed Rust policy."),"Keep Offline, Reason Anywhere.",["Rust","egui","llama.cpp","Live Control","35 tests"],A,kora_art),
+ "card-kis.svg":card("02","HACKATHON · CODENIGHT v2.0 · TEAM PRIVATE UNION","Kış Kalkanı","Winter-road decision support for snowbound villages in Bitlis.",("Scores 30 roads hour by hour from snow, wind, ice and altitude, routes ambulances","to the nearest hospital with Dijkstra, and answers questions through an AI agent."),"No village left without a road to a hospital.",["Python","FastAPI","SQLite","MapLibre","Docker"],E,kis_art),
+ "card-rattle.svg":card("03","FORMAL VERIFICATION · OPEN SOURCE","Rattle / AnTT tools","Verified crypto modules and dev tools for Anthropic's Rattle.",("Dependent-typed BitVec, stream and Feistel ciphers, a contract-audit CLI (antt-kit)","and a VS Code extension with live LSP. 88 modules verify with zero errors."),"Proofs, not promises.",["Rattle","AnTT","CLI","VS Code","LSP"],B,rattle_art),
+ "card-customer.svg":card("04","BACKEND · MACHINE LEARNING","Customer Prediction","Purchase-probability API with category recommendations.",("Node.js / Express REST API, PostgreSQL, JWT roles, CSV import of 500k rows,","and a scikit-learn pipeline that scores each customer per product category."),"Data in, decisions out.",["Node.js","Express","PostgreSQL","Python","scikit-learn"],C,cust_art)
 }
 for k,v in cards.items(): open("assets/"+k,"w").write(v)
 
