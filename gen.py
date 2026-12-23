@@ -144,29 +144,43 @@ cards={
 }
 for k,v in cards.items(): open("assets/"+k,"w").write(v)
 
-# ---------- header
+# ---------- header (own identity: rose/gold monogram + skill constellation, distinct from KORA's cyan orb)
 W,H=1200,360
-orb=[]
-n=420
-for i in range(n):
-    y=1-2*i/(n-1); r=(1-y*y)**.5; t=g*i
-    x=math.cos(t)*r; z=math.sin(t)*r
-    if z<-.3: continue
-    op=.25+.75*(z+1)/2
-    orb.append(f'<circle cx="{x*92:.1f}" cy="{y*92:.1f}" r="{.9+1.4*(z+1)/2:.2f}" fill="{A}" fill-opacity="{op:.2f}"/>')
-code=["const abdulaziz = {","  role: \"Software Developer\",","  focus: [\"local AI\", \"Rust\", \"backend\"],","  speaks: [\"العربية\", \"Türkçe\", \"English\"],","  status: \"building KORA\"","};"]
-codelines="".join(f'<text x="20" y="{58+i*22}" class="m" font-size="13" fill="#cfe1f2" opacity="0">{esc(l)}<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;{i*.09:.2f};{i*.09+.04:.2f};1" dur="8s" repeatCount="indefinite"/></text>' for i,l in enumerate(code))
-header_inner=f'''
-<g transform="translate(150,180)"><g class="pulse">{''.join(orb)}</g>
-<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="16s" repeatCount="indefinite"/><ellipse rx="128" ry="30" fill="none" stroke="{A}" stroke-opacity=".35" transform="rotate(-15)"/><circle cx="124" cy="-32" r="4" fill="{A}"/></g>
-<g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="22s" repeatCount="indefinite"/><ellipse rx="140" ry="20" fill="none" stroke="{A}" stroke-opacity=".25" transform="rotate(25)"/></g></g>
-<text x="320" y="70" class="m" font-size="13" letter-spacing="2" fill="{A}">● COMPUTER ENGINEERING · BITLIS EREN UNIVERSITY</text>
-<text x="318" y="136" class="f" font-size="56" font-weight="700" fill="#e8f4ff">Abdulaziz Akraa</text>
-<text x="320" y="176" class="f" font-size="24" fill="{A}">Software developer.</text>
-<text x="320" y="214" class="f" font-size="16" fill="#9fb6cc">I build local-first AI, systems software in Rust, and web backends.</text>
-<text x="320" y="238" class="f" font-size="16" fill="#9fb6cc">Arabic (native) · Turkish (fluent) · English.</text>
-<g class="m" font-size="12" fill="#6f879e"><text x="320" y="300">NOW BUILDING</text><text x="440" y="300" fill="#cfe1f2">KORA · Rattle/AnTT tools · open evaluation of small models in TR / AR / EN</text></g>
-<g transform="translate(830,60)"><rect width="340" height="200" rx="12" fill="#081220" stroke="{A}" stroke-opacity=".4"/>
-<circle cx="18" cy="18" r="5" fill="#ff6e5a"/><circle cx="34" cy="18" r="5" fill="#ffbe46"/><circle cx="50" cy="18" r="5" fill="#50dc8c"/><text x="326" y="22" text-anchor="end" class="m" font-size="11" fill="#6f879e">about.ts</text>
-{codelines}<rect x="20" y="186" width="8" height="2" fill="{A}" class="blink"/></g>'''
-open("assets/header.svg","w").write(base(W,H,A,header_inner))
+R="#ff7eb6"; Gd="#ffd27e"
+skills=[("Rust",-90),("Python",-30),("TS",30),("C#",90),("Unity",150),("AI",210)]
+con=[]
+import math as _m
+for i,(lab,ang) in enumerate(skills):
+    x=_m.cos(_m.radians(ang))*100; y=_m.sin(_m.radians(ang))*100
+    d=f"{i*.35:.2f}s"
+    con.append(f'<line x1="0" y1="0" x2="{x:.1f}" y2="{y:.1f}" stroke="{R}" stroke-opacity=".45" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;.15;.85;1" dur="8s" begin="{d}" repeatCount="indefinite"/></line>')
+    nx=_m.cos(_m.radians(ang+60))*100; ny=_m.sin(_m.radians(ang+60))*100
+    con.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{nx:.1f}" y2="{ny:.1f}" stroke="{Gd}" stroke-opacity=".18"/>')
+for i,(lab,ang) in enumerate(skills):
+    x=_m.cos(_m.radians(ang))*100; y=_m.sin(_m.radians(ang))*100
+    lx=_m.cos(_m.radians(ang))*122; ly=_m.sin(_m.radians(ang))*122+4
+    anc="middle" if abs(lx)<20 else ("start" if lx>0 else "end")
+    con.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="#0d0a18" stroke="{R}" stroke-width="2"><animate attributeName="r" values="5;7;5" dur="3s" begin="{i*.5:.1f}s" repeatCount="indefinite"/></circle>')
+    con.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anc}" class="m" font-size="12" fill="#e9d6ff">{lab}</text>')
+hexp=" ".join(f"{_m.cos(_m.radians(60*k-90))*52:.1f},{_m.sin(_m.radians(60*k-90))*52:.1f}" for k in range(6))
+code=["const abdulaziz = {","  role: \"Software Developer\",","  loves: [\"systems\", \"AI\", \"clean UX\"],","  speaks: [\"العربية\", \"Türkçe\", \"English\"],","  open_to: \"internships & projects\"","};"]
+codelines="".join(f'<text x="20" y="{58+i*22}" class="m" font-size="13" fill="#f1e4ff" opacity="0">{esc(l)}<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;{i*.09:.2f};{i*.09+.04:.2f};1" dur="8s" repeatCount="indefinite"/></text>' for i,l in enumerate(code))
+header_inner=f"""
+<defs><linearGradient id="nm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3fa"/><stop offset=".55" stop-color="{R}"/><stop offset="1" stop-color="{Gd}"/>
+<animate attributeName="x1" values="0;-.6;0" dur="6s" repeatCount="indefinite"/></linearGradient></defs>
+<g transform="translate(165,180)">
+<circle r="140" fill="{R}" fill-opacity=".04"/>
+{''.join(con)}
+<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/><circle r="72" fill="none" stroke="{Gd}" stroke-opacity=".5" stroke-dasharray="3 9"/></g>
+<polygon points="{hexp}" fill="#120c22" stroke="{R}" stroke-width="2.5"/>
+<text y="13" text-anchor="middle" class="f" font-size="38" font-weight="800" fill="url(#nm)">AA</text></g>
+<text x="330" y="70" class="m" font-size="13" letter-spacing="2" fill="{Gd}">COMPUTER ENGINEERING · BITLIS EREN UNIVERSITY</text>
+<text x="328" y="136" class="f" font-size="56" font-weight="700" fill="url(#nm)">Abdulaziz Akraa</text>
+<text x="330" y="176" class="f" font-size="24" fill="{R}">Software developer<tspan fill="{Gd}" class="blink">_</tspan></text>
+<text x="330" y="214" class="f" font-size="16" fill="#bfb0d4">I build local-first AI, systems software in Rust, and web backends.</text>
+<text x="330" y="238" class="f" font-size="16" fill="#bfb0d4">Arabic (native) · Turkish (fluent) · English.</text>
+<g class="m" font-size="12" fill="#8c7fa3"><text x="330" y="300">NOW BUILDING</text><text x="450" y="300" fill="#f1e4ff">KORA · Rattle/AnTT tools · Unity smart-home simulation</text></g>
+<g transform="translate(830,60)"><rect width="340" height="200" rx="12" fill="#0f0a1c" stroke="{R}" stroke-opacity=".45"/>
+<circle cx="18" cy="18" r="5" fill="#ff6e5a"/><circle cx="34" cy="18" r="5" fill="#ffbe46"/><circle cx="50" cy="18" r="5" fill="#50dc8c"/><text x="326" y="22" text-anchor="end" class="m" font-size="11" fill="#8c7fa3">about.ts</text>
+{codelines}<rect x="20" y="186" width="8" height="2" fill="{R}" class="blink"/></g>"""
+open("assets/header.svg","w").write(base(W,H,R,header_inner,bg1="#0b0714",bg2="#1a0f26"))
