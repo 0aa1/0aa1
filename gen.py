@@ -183,4 +183,4 @@ header_inner=f"""
 <g transform="translate(830,60)"><rect width="340" height="200" rx="12" fill="#0f0a1c" stroke="{R}" stroke-opacity=".45"/>
 <circle cx="18" cy="18" r="5" fill="#ff6e5a"/><circle cx="34" cy="18" r="5" fill="#ffbe46"/><circle cx="50" cy="18" r="5" fill="#50dc8c"/><text x="326" y="22" text-anchor="end" class="m" font-size="11" fill="#8c7fa3">about.ts</text>
 {codelines}<rect x="20" y="186" width="8" height="2" fill="{R}" class="blink"/></g>"""
-open("assets/header.svg","w").write(base(W,H,R,header_inner,bg1="#0b0714",bg2="#1a0f26"))
+open("assets/hero.svg","w").write(base(W,H,R,header_inner,bg1="#0b0714",bg2="#1a0f26"))
