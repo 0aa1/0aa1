@@ -24,10 +24,9 @@
 
 <p align="right"><a href="https://github.com/abdulaziz-1akraa/customer-prediction"><b>Explore the API →</b></a></p>
 
-<img src="assets/ndm.svg" alt="Software engineering intern at NDM SOFTWARE" width="100%">
-
 ### Other work
 
+- **Software engineering intern** · NDM Software
 - **[Emlak Otomasyonu](https://github.com/abdulaziz-1akraa/Emlak-otomasyonu)** · ASP.NET Core MVC, C# — real-estate management app
 - **Smart home simulation** · Unity 6 — graduation project, in progress
 
