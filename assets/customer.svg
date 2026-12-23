@@ -15,7 +15,7 @@
 <rect x=".5" y=".5" width="1199" height="299" rx="16" fill="none" stroke="#aa78ff" stroke-opacity=".35"/>
 <path d="M14 40 V14 H40" fill="none" stroke="#aa78ff" stroke-width="2"/><path d="M1160 286 H1186 V260" fill="none" stroke="#aa78ff" stroke-width="2"/>
 
-<text x="40" y="52" class="m" font-size="13" letter-spacing="2" fill="#aa78ff">03 · BACKEND · MACHINE LEARNING</text>
+<text x="40" y="52" class="m" font-size="13" letter-spacing="2" fill="#aa78ff">04 · BACKEND · MACHINE LEARNING</text>
 <text x="40" y="104" class="f" font-size="46" font-weight="700" fill="#e8f4ff">Customer Prediction</text>
 <line x1="40" y1="118" x2="40" y2="118" stroke="#aa78ff" stroke-width="2"><animate attributeName="x2" values="40;230;230" keyTimes="0;.4;1" dur="4s" repeatCount="indefinite"/></line>
 <text x="40" y="148" class="f" font-size="18" fill="#cfe1f2">Purchase-probability API with category recommendations.</text>
