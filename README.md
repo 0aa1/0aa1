@@ -10,7 +10,7 @@
 
 ### Featured
 
-<a href="https://github.com/abdulaziz-1akraa/kora-rs"><img src="assets/c-kora.svg" alt="KORA — local AI assistant in Rust" width="100%"></a>
+<a href="https://github.com/abdulaziz-1akraa/kora-rs"><img src="assets/c2-kora.svg" alt="KORA — local AI assistant in Rust" width="100%"></a>
 
 <p align="right"><a href="https://github.com/abdulaziz-1akraa/kora-rs"><b>View KORA on GitHub →</b></a></p>
 

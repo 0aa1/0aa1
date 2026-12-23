@@ -70,8 +70,10 @@ for i in range(n):
     dots.append(f'<circle cx="{110+x*62:.1f}" cy="{135+y*62:.1f}" r="{1+1.2*(z+1)/2:.2f}" fill="{A}" fill-opacity="{op:.2f}"/>')
 kora_art=panel(A,"KORA · ORB","offline")+f'''
 <g class="pulse">{''.join(dots)}</g>
-<g><animateTransform attributeName="transform" type="rotate" from="0 110 135" to="360 110 135" dur="12s" repeatCount="indefinite"/>
-<ellipse cx="110" cy="135" rx="92" ry="24" fill="none" stroke="{A}" stroke-opacity=".35"/><circle cx="202" cy="135" r="3.5" fill="{A}"/></g>
+<g><ellipse cx="110" cy="135" rx="92" ry="22" fill="none" stroke="{A}" stroke-opacity=".4"><animate attributeName="ry" values="22;12;22" dur="6s" repeatCount="indefinite"/></ellipse>
+<circle r="4" fill="{A}"><animateMotion dur="7s" repeatCount="indefinite" path="M202 135 A92 22 0 1 1 18 135 A92 22 0 1 1 202 135"/></circle></g>
+<g><ellipse cx="110" cy="135" rx="22" ry="88" fill="none" stroke="{A}" stroke-opacity=".4"><animate attributeName="rx" values="22;12;22" dur="6s" begin="-3s" repeatCount="indefinite"/></ellipse>
+<circle r="4" fill="#bfe9ff"><animateMotion dur="9s" repeatCount="indefinite" path="M110 47 A22 88 0 1 0 110 223 A22 88 0 1 0 110 47"/></circle></g>
 <g class="f" font-size="12">
 <g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.05;.3;.36;1" dur="9s" repeatCount="indefinite"/><rect x="200" y="60" width="180" height="30" rx="8" fill="#0e2033" stroke="{A}" stroke-opacity=".5"/><text x="212" y="80" fill="#d2e6f5">Merhaba, nasıl yardım edeyim?</text></g>
 <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.33;.38;.63;.69;1" dur="9s" repeatCount="indefinite"/><rect x="200" y="60" width="180" height="30" rx="8" fill="#0e2033" stroke="{A}" stroke-opacity=".5"/><text x="370" y="80" text-anchor="end" fill="#d2e6f5" direction="rtl">مرحبا، كيف أساعدك؟</text></g>
@@ -148,7 +150,7 @@ for _i in range(46):
 kis_art="".join(_sn)+kis_art
 
 cards={
- "c-kora.svg":card("01","LOCAL AI ASSISTANT · RUST","KORA","A personal AI assistant that never needs the cloud.",("Runs Qwen3-4B locally, speaks Turkish, Arabic and English, and can take over","the mouse to finish a task. Every action passes a fail-closed Rust policy."),"Keep Offline, Reason Anywhere.",["Rust","egui","llama.cpp","Live Control","35 tests"],A,kora_art),
+ "c2-kora.svg":card("01","LOCAL AI ASSISTANT · RUST","KORA","A personal AI assistant that never needs the cloud.",("Runs Qwen3-4B locally, speaks Turkish, Arabic and English, and can take over","the mouse to finish a task. Every action passes a fail-closed Rust policy."),"Keep Offline, Reason Anywhere.",["Rust","egui","llama.cpp","Live Control","35 tests"],A,kora_art),
  "c-kis.svg":card("03","HACKATHON · CODENIGHT v2.0 · TEAM PRIVATE UNION","Kış Kalkanı","Winter-road decision support for snowbound villages in Bitlis.",("Scores 30 roads hour by hour from snow, wind, ice and altitude, routes ambulances","to the nearest hospital with Dijkstra, and answers questions through an AI agent."),"No village left without a road to a hospital.",["Python","FastAPI","SQLite","MapLibre","Docker"],E,kis_art),
  "c-rattle.svg":card("02","FORMAL VERIFICATION · OPEN SOURCE","Rattle / AnTT tools","Verified crypto modules and dev tools for Anthropic's Rattle.",("Dependent-typed BitVec, stream and Feistel ciphers, a contract-audit CLI (antt-kit)","and a VS Code extension with live LSP. 88 modules verify with zero errors."),"Proofs, not promises.",["Rattle","AnTT","CLI","VS Code","LSP"],B,rattle_art),
  "c-customer.svg":card("04","BACKEND · MACHINE LEARNING","Customer Prediction","Purchase-probability API with category recommendations.",("Node.js / Express REST API, PostgreSQL, JWT roles, CSV import of 500k rows,","and a scikit-learn pipeline that scores each customer per product category."),"Data in, decisions out.",["Node.js","Express","PostgreSQL","Python","scikit-learn"],C,cust_art)
