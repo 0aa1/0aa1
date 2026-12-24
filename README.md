@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://abdulaziz-1akraa.github.io"><b>Website</b></a> ·
   <a href="https://www.linkedin.com/in/abdulaziz-akraa-9a9017370/">LinkedIn</a> ·
   <a href="https://github.com/abdulaziz-1akraa/kora-rs">KORA</a> ·
   <a href="https://github.com/abdulaziz-1akraa/rattle">Rattle tools</a>
