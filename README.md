@@ -15,6 +15,10 @@
 
 <p align="right"><a href="https://github.com/0aa1/kora-rs"><b>View KORA on GitHub →</b></a></p>
 
+<a href="https://github.com/0aa1/el-kontrolu"><img src="assets/c-el.svg" alt="El Kontrolü — control your PC with hand gestures via camera" width="100%"></a>
+
+<p align="right"><a href="https://github.com/0aa1/el-kontrolu"><b>View El Kontrolü on GitHub →</b></a></p>
+
 <a href="https://github.com/0aa1/rattle"><img src="assets/c-rattle.svg" alt="Rattle / AnTT verified crypto modules and tools" width="100%"></a>
 
 <p align="right"><a href="https://github.com/0aa1/rattle"><b>View Rattle tools on GitHub →</b></a></p>
